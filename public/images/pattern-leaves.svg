@@ -1,0 +1,12 @@
+<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="leaves" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <g fill="currentColor" opacity="0.1">
+        <path d="M15 10c-5 0-10 5-10 10s5 10 10 10c3-2 5-5 5-10s-2-8-5-10z"/>
+        <path d="M45 30c-5 0-10 5-10 10s5 10 10 10c3-2 5-5 5-10s-2-8-5-10z"/>
+        <path d="M30 50c-5 0-10 5-10 10s5 10 10 10c3-2 5-5 5-10s-2-8-5-10z"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="60" height="60" fill="url(#leaves)"/>
+</svg>

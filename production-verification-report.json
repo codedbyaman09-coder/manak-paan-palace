@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-01-24T06:31:16.438Z",
+  "status": "PRODUCTION_READY",
+  "summary": {
+    "pages": "6/6",
+    "apis": "3/3",
+    "auth": "2/2",
+    "admin": "1/1",
+    "errors": 0
+  },
+  "details": {
+    "pages": [
+      {
+        "page": "/",
+        "status": 200,
+        "success": true
+      },
+      {
+        "page": "/about",
+        "status": 200,
+        "success": true
+      },
+      {
+        "page": "/products",
+        "status": 200,
+        "success": true
+      },
+      {
+        "page": "/cart",
+        "status": 200,
+        "success": true
+      },
+      {
+        "page": "/admin",
+        "status": 200,
+        "success": true
+      },
+      {
+        "page": "/admin/products",
+        "status": 200,
+        "success": true
+      }
+    ],
+    "apis": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": 200,
+        "success": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories",
+        "status": 200,
+        "success": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/test",
+        "status": 200,
+        "success": true
+      }
+    ],
+    "auth": [
+      {
+        "test": "Admin Login",
+        "status": 200,
+        "success": true
+      },
+      {
+        "test": "Token Verification",
+        "status": 200,
+        "success": true
+      }
+    ],
+    "admin": [
+      {
+        "test": "Admin Analytics",
+        "status": 200,
+        "success": true
+      }
+    ],
+    "errors": []
+  },
+  "credentials": {
+    "admin": "admin@manakpaanpalace.com / admin123",
+    "customer": "customer@example.com / customer123"
+  },
+  "urls": {
+    "website": "http://localhost:3000",
+    "admin": "http://localhost:3000/admin",
+    "api": "http://localhost:3000/api"
+  }
+}
