@@ -331,72 +331,78 @@ function CartPageContent() {
                       }
 
                       return (
-                        <div key={item._id} className="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg">
-                          {/* Product Image */}
-                          <div className="relative w-20 h-20 flex-shrink-0">
-                            <Image
-                              src={item.productId?.mainImage || '/placeholder-product.svg'}
-                              alt={item.productId?.name || 'Product'}
-                              fill
-                              className="object-cover rounded-lg"
-                              onError={(e) => {
-                                const target = e.target as HTMLImageElement;
-                                target.src = '/placeholder-product.svg';
-                              }}
-                            />
+                        <div key={item._id} className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 p-4 border border-gray-200 rounded-lg">
+                          {/* Product Image and Info Group */}
+                          <div className="flex items-center space-x-4 w-full sm:flex-1">
+                            {/* Product Image */}
+                            <div className="relative w-20 h-20 flex-shrink-0">
+                              <Image
+                                src={item.productId?.mainImage || '/placeholder-product.svg'}
+                                alt={item.productId?.name || 'Product'}
+                                fill
+                                className="object-cover rounded-lg"
+                                onError={(e) => {
+                                  const target = e.target as HTMLImageElement;
+                                  target.src = '/placeholder-product.svg';
+                                }}
+                              />
+                            </div>
+
+                            {/* Product Details */}
+                            <div className="flex-1 min-w-0">
+                              <h3 className="font-semibold text-gray-900 truncate">{item.productId?.name || 'Unknown Product'}</h3>
+                              <p className="text-sm text-gray-600">₹{item.price || 0} each</p>
+                              {item.customOptions && item.customOptions.length > 0 && (
+                                <div className="text-xs text-gray-500 mt-1 line-clamp-1">
+                                  {item.customOptions.map(opt => `${opt.name}`).join(', ')}
+                                </div>
+                              )}
+                              <p className="text-xs text-gray-500 mt-1">
+                                <span className={`font-medium ${
+                                  item.productId?.stockStatus === 'In Stock' ? 'text-green-600' : 'text-red-600'
+                                }`}>
+                                  {item.productId?.stockStatus || 'Unknown'}
+                                </span>
+                              </p>
+                            </div>
                           </div>
 
-                          {/* Product Details */}
-                          <div className="flex-1">
-                            <h3 className="font-semibold text-gray-900">{item.productId?.name || 'Unknown Product'}</h3>
-                            <p className="text-sm text-gray-600">₹{item.price || 0} each</p>
-                            {item.customOptions && item.customOptions.length > 0 && (
-                              <div className="text-xs text-gray-500 mt-1">
-                                Options: {item.customOptions.map(opt => `${opt.name} (+₹${opt.price})`).join(', ')}
-                              </div>
-                            )}
-                            <p className="text-sm text-gray-600 mt-1">
-                              Status: <span className={`font-medium ${
-                                item.productId?.stockStatus === 'In Stock' ? 'text-green-600' : 'text-red-600'
-                              }`}>
-                                {item.productId?.stockStatus || 'Unknown'}
+                          {/* Controls and Price Group */}
+                          <div className="flex items-center justify-between w-full sm:w-auto sm:space-x-6 pt-4 sm:pt-0 border-t sm:border-t-0 border-gray-100">
+                            {/* Quantity Controls */}
+                            <div className="flex items-center space-x-2">
+                              <button
+                                onClick={() => updateQuantity(item.productId?._id || '', item.quantity - 1)}
+                                disabled={updating === item.productId?._id || item.quantity <= 1}
+                                className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 disabled:opacity-50"
+                              >
+                                -
+                              </button>
+                              <span className="w-8 text-center font-medium">
+                                {updating === item.productId?._id ? '...' : item.quantity}
                               </span>
-                            </p>
-                          </div>
+                              <button
+                                onClick={() => updateQuantity(item.productId?._id || '', item.quantity + 1)}
+                                disabled={updating === item.productId?._id || item.productId?.stockStatus === 'Out of Stock'}
+                                className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 disabled:opacity-50"
+                              >
+                                +
+                              </button>
+                            </div>
 
-                          {/* Quantity Controls */}
-                          <div className="flex items-center space-x-2">
-                            <button
-                              onClick={() => updateQuantity(item.productId?._id || '', item.quantity - 1)}
-                              disabled={updating === item.productId?._id || item.quantity <= 1}
-                              className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 disabled:opacity-50"
-                            >
-                              -
-                            </button>
-                            <span className="w-8 text-center font-medium">
-                              {updating === item.productId?._id ? '...' : item.quantity}
-                            </span>
-                            <button
-                              onClick={() => updateQuantity(item.productId?._id || '', item.quantity + 1)}
-                              disabled={updating === item.productId?._id || item.productId?.stockStatus === 'Out of Stock'}
-                              className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 disabled:opacity-50"
-                            >
-                              +
-                            </button>
-                          </div>
-
-                          {/* Item Total */}
-                          <div className="text-right">
-                            <p className="font-semibold text-royal-green">
-                              ₹{((item.price + (item.customOptions?.reduce((sum, opt) => sum + opt.price, 0) || 0)) * item.quantity).toFixed(0)}
-                            </p>
-                            <button
-                              onClick={() => removeItem(item.productId?._id || '')}
-                              disabled={updating === item.productId?._id}
-                              className="text-red-600 hover:text-red-800 text-sm mt-1"
-                            >
-                              Remove
-                            </button>
+                            {/* Item Total */}
+                            <div className="text-right">
+                              <p className="font-semibold text-royal-green">
+                                ₹{((item.price + (item.customOptions?.reduce((sum, opt) => sum + opt.price, 0) || 0)) * item.quantity).toFixed(0)}
+                              </p>
+                              <button
+                                onClick={() => removeItem(item.productId?._id || '')}
+                                disabled={updating === item.productId?._id}
+                                className="text-red-600 hover:text-red-800 text-xs font-medium"
+                              >
+                                Remove
+                              </button>
+                            </div>
                           </div>
                         </div>
                       );

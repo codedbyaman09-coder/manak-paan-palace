@@ -143,10 +143,10 @@ export default function ProductFilter({ filters, onFilterChange, totalProducts }
       </div>
 
       {/* Category Quick Filters */}
-      <div className="flex flex-wrap gap-3 justify-center">
+      <div className="flex overflow-x-auto pb-4 gap-3 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center sm:flex-wrap">
         <button
           onClick={() => handleFilterChange('category', '')}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+          className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${
             !filters.category
               ? 'bg-royal-green text-cream-white'
               : 'bg-white text-dark-black hover:bg-royal-green hover:text-cream-white border border-gray-200'
@@ -158,7 +158,7 @@ export default function ProductFilter({ filters, onFilterChange, totalProducts }
           <button
             key={category}
             onClick={() => handleFilterChange('category', category)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${
               filters.category === category
                 ? 'bg-royal-green text-cream-white'
                 : 'bg-white text-dark-black hover:bg-royal-green hover:text-cream-white border border-gray-200'

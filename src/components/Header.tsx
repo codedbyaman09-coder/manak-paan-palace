@@ -228,40 +228,83 @@ export default function Header() {
         </div>
 
         {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-100">
-            <nav className="flex flex-col space-y-4">
+        <div 
+          className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
+            isMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <div className="py-6 border-t border-gray-100">
+            <nav className="flex flex-col space-y-2">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-dark-black hover:text-royal-green font-medium transition-colors duration-300"
+                  className="px-4 py-3 text-dark-black hover:text-royal-green hover:bg-royal-green/5 rounded-xl font-medium transition-all duration-300 flex items-center justify-between group"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  {item.name}
+                  <span>{item.name}</span>
+                  <svg className="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
                 </Link>
               ))}
-              {!user && (
-                <>
+              {!user ? (
+                <div className="grid grid-cols-2 gap-4 mt-6 px-4">
                   <Link
                     href="/auth/login"
-                    className="text-dark-black hover:text-royal-green font-medium transition-colors duration-300"
+                    className="py-3 px-4 text-center text-dark-black font-medium border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Login
                   </Link>
                   <Link
                     href="/auth/register"
-                    className="btn-primary inline-block text-center"
+                    className="btn-primary py-3 px-4 text-center rounded-xl"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Sign Up
                   </Link>
-                </>
+                </div>
+              ) : (
+                <div className="mt-6 px-4 pt-6 border-t border-gray-100">
+                  <div className="flex items-center space-x-4 mb-6">
+                    <div className="w-12 h-12 bg-royal-green rounded-full flex items-center justify-center">
+                      <span className="text-cream-white text-lg font-medium">
+                        {user.name.charAt(0).toUpperCase()}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="font-bold text-dark-black">{user.name}</p>
+                      <p className="text-sm text-gray-500">{user.email}</p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <Link
+                      href="/account"
+                      className="py-3 px-4 text-center text-sm font-medium bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      My Account
+                    </Link>
+                    <Link
+                      href="/orders"
+                      className="py-3 px-4 text-center text-sm font-medium bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      My Orders
+                    </Link>
+                  </div>
+                  <button
+                    onClick={handleLogout}
+                    className="w-full mt-4 py-3 px-4 text-center text-red-600 font-medium border border-red-100 rounded-xl hover:bg-red-50 transition-colors"
+                  >
+                    Logout
+                  </button>
+                </div>
               )}
             </nav>
           </div>
-        )}
+        </div>
       </div>
     </header>
   );

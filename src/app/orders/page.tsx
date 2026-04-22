@@ -184,23 +184,23 @@ export default function OrdersPage() {
                 <div key={order._id} className="bg-white rounded-lg shadow-md overflow-hidden">
                   {/* Order Header */}
                   <div className="bg-gray-50 px-6 py-4 border-b">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
-                        <h3 className="font-semibold text-lg">Order #{order.orderId}</h3>
+                        <h3 className="font-semibold text-lg truncate">Order #{order.orderId}</h3>
                         <p className="text-sm text-gray-600">
                           Placed on {formatDate(order.createdAt)}
                         </p>
                       </div>
-                      <div className="text-right">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(order.status)}`}>
+                      <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-medium ${getStatusColor(order.status)}`}>
                             {order.status}
                           </span>
-                          <span className={`px-2 py-1 rounded-full text-xs font-medium ${getPaymentStatusColor(order.paymentStatus)}`}>
+                          <span className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-medium ${getPaymentStatusColor(order.paymentStatus)}`}>
                             {order.paymentStatus}
                           </span>
                         </div>
-                        <p className="font-semibold text-royal-green">₹{order.totalAmount.toFixed(0)}</p>
+                        <p className="font-bold text-royal-green text-lg sm:text-base">₹{order.totalAmount.toFixed(0)}</p>
                       </div>
                     </div>
                   </div>
